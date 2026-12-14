@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>普拉姆日报</title>
+    <meta name="description" content="这一页上了锁。" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <nav class="topnav" aria-label="主导航">
+        <a href="index.html">主页</a>
+        <a href="daily.html" aria-current="page">普拉姆日报</a>
+      </nav>
+    </header>
+
+    <div class="gate" id="gate">
+      <h1 class="gate-title">普拉姆日报</h1>
+      <p class="gate-note">这一页上了锁。</p>
+
+      <form id="gate-form" autocomplete="off">
+        <label class="sr-only" for="pw">密码</label>
+        <input
+          class="field"
+          id="pw"
+          type="password"
+          placeholder="密码"
+          autocomplete="current-password"
+          required
+        />
+        <button class="enter" type="submit" id="enter">进入</button>
+      </form>
+
+      <p class="gate-error" id="gate-error" role="alert"></p>
+
+      <label class="remember">
+        <input type="checkbox" id="remember" />
+        记住这台设备
+      </label>
+    </div>
+
+    <main id="app" class="page-daily" hidden></main>
+
+    <script src="payload-daily.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

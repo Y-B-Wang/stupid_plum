@@ -4,425 +4,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Stupid Plum</title>
-    <meta name="description" content="战无不胜的普拉姆思想万岁。两个按钮，一只蚊子，几座草莓塔。" />
+    <meta name="description" content="这一页上了锁。" />
+    <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="favicon.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Stupid Plum" />
-    <meta property="og:description" content="战无不胜的普拉姆思想万岁。" />
-    <meta property="og:locale" content="zh_CN" />
-
-    <style>
-      :root {
-        --paper: #fbfaf7;
-        --ink: #17140f;
-        --muted: #6f6a61;
-        --rule: #e4e0d7;
-        --accent: #a2471f;
-        --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
-          'Microsoft YaHei', sans-serif;
-        --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino,
-          'Songti SC', 'Source Han Serif SC', 'Noto Serif SC', 'SimSun', Georgia, serif;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        -webkit-text-size-adjust: 100%;
-        color-scheme: light;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--serif);
-        font-synthesis-weight: none;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        text-rendering: optimizeLegibility;
-      }
-
-      ::selection {
-        background: var(--ink);
-        color: var(--paper);
-      }
-
-      main {
-        flex: 1;
-        width: 100%;
-        max-width: 42rem;
-        margin: 0 auto;
-        padding: 4rem 1.5rem 7rem;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: 2rem;
-        line-height: 1.1;
-        font-weight: 400;
-        letter-spacing: -0.02em;
-      }
-
-      .slogan {
-        margin: 1.5rem 0 0;
-        max-width: 34rem;
-        font-size: 1.375rem;
-        line-height: 1.55;
-        font-weight: 700;
-        /* Windows 的 SimSun 没有粗体字重，必须允许合成，否则这一行不会变粗 */
-        font-synthesis-weight: auto;
-        letter-spacing: -0.01em;
-      }
-
-      /* ───────── 计数器 ───────── */
-      .counters {
-        margin-top: 4.5rem;
-        display: grid;
-        gap: 3.5rem;
-      }
-
-      .counter {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.5rem;
-      }
-
-      .counter--mosquito {
-        --tint: #4b6b47;
-      }
-
-      .counter--berry {
-        --tint: #a63c48;
-      }
-
-      .bite {
-        position: relative;
-        display: grid;
-        place-items: center;
-        width: 7.5rem;
-        height: 7.5rem;
-        padding: 0;
-        border: 0;
-        border-radius: 9999px;
-        background: radial-gradient(
-          115% 115% at 30% 22%,
-          #ffffff 0%,
-          var(--fill) 52%,
-          var(--fill-deep) 100%
-        );
-        color: var(--icon);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.95),
-          0 1px 2px rgba(23, 20, 15, 0.05),
-          0 16px 28px -18px var(--glow);
-        cursor: pointer;
-        user-select: none;
-        touch-action: manipulation;
-        -webkit-tap-highlight-color: transparent;
-        transition:
-          transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-          box-shadow 0.18s ease;
-      }
-
-      .bite:hover {
-        transform: translateY(-3px);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.95),
-          0 3px 6px rgba(23, 20, 15, 0.05),
-          0 22px 32px -16px var(--glow);
-      }
-
-      .bite:active {
-        transform: translateY(-1px) scale(0.955);
-        transition-duration: 80ms;
-      }
-
-      .bite:focus-visible {
-        outline: 2px solid var(--icon);
-        outline-offset: 4px;
-      }
-
-      .bite--mosquito {
-        --fill: #e9efe2;
-        --fill-deep: #d6e1cd;
-        --icon: #4b6b47;
-        --glow: rgba(75, 107, 71, 0.45);
-      }
-
-      .bite--berry {
-        --fill: #fae4e5;
-        --fill-deep: #f2ccd1;
-        --icon: #a63c48;
-        --glow: rgba(166, 60, 72, 0.42);
-      }
-
-      .icon {
-        width: 3.25rem;
-        height: 3.25rem;
-        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .bite:hover .icon {
-        transform: scale(1.06) rotate(-4deg);
-      }
-
-      .bite--berry:hover .icon {
-        transform: scale(1.06) rotate(4deg);
-      }
-
-      .pop {
-        position: absolute;
-        top: 0.6rem;
-        right: 0.85rem;
-        font-family: var(--sans);
-        font-size: 0.6875rem;
-        letter-spacing: 0.025em;
-        color: var(--icon);
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      .line {
-        margin: 0;
-        font-size: 0.9375rem;
-        line-height: 1.9;
-        text-wrap: pretty;
-        color: color-mix(in srgb, var(--ink) 84%, transparent);
-      }
-
-      /* 中文可以在任意两个字之间断行，关键名词手动锁住，别断成「草 / 莓塔」 */
-      .nw {
-        white-space: nowrap;
-      }
-
-      .tally {
-        display: inline-block;
-        margin: 0 0.375rem;
-        font-size: 1.4375rem;
-        line-height: 1;
-        letter-spacing: -0.01em;
-        color: var(--tint);
-        font-variant-numeric: tabular-nums;
-      }
-
-      @keyframes pop {
-        from {
-          opacity: 1;
-          transform: translateY(0) scale(0.9);
-        }
-        to {
-          opacity: 0;
-          transform: translateY(-1.5rem) scale(1);
-        }
-      }
-
-      @keyframes bump {
-        0% {
-          transform: scale(1);
-        }
-        35% {
-          transform: scale(1.18);
-        }
-        100% {
-          transform: scale(1);
-        }
-      }
-
-      .is-popping {
-        animation: pop 0.75s ease-out forwards;
-      }
-
-      .is-bumped {
-        animation: bump 0.35s ease-out;
-      }
-
-      @media (min-width: 640px) {
-        main {
-          padding-top: 5rem;
-        }
-        h1 {
-          font-size: 2.5rem;
-        }
-        .slogan {
-          font-size: 1.75rem;
-        }
-        .counters {
-          gap: 3.25rem;
-        }
-        .counter {
-          flex-direction: row;
-          align-items: center;
-          gap: 1.75rem;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .is-popping,
-        .is-bumped {
-          animation: none;
-        }
-        .bite,
-        .icon {
-          transition: none;
-        }
-        .bite:hover {
-          transform: none;
-        }
-        .bite:hover .icon,
-        .bite--berry:hover .icon {
-          transform: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
-    <main>
-      <h1>Stupid Plum</h1>
+    <header class="topbar">
+      <nav class="topnav" aria-label="主导航">
+        <a href="index.html" aria-current="page">主页</a>
+        <a href="daily.html">普拉姆日报</a>
+      </nav>
+    </header>
 
-      <p class="slogan">战无不胜的普拉姆思想万岁！</p>
+    <div class="gate" id="gate">
+      <h1 class="gate-title">Stupid Plum</h1>
+      <p class="gate-note">这一页上了锁。</p>
 
-      <div class="counters">
-        <div class="counter counter--mosquito" data-counter="plum-mosquito-bites">
-          <button class="bite bite--mosquito" type="button" aria-label="蚊子叮普拉姆">
-            <svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <ellipse
-                cx="30"
-                cy="16.5"
-                rx="10.5"
-                ry="4.6"
-                transform="rotate(-18 30 16.5)"
-                fill="currentColor"
-                opacity=".2"
-              />
-              <ellipse
-                cx="30"
-                cy="16.5"
-                rx="6.4"
-                ry="2.7"
-                transform="rotate(-18 30 16.5)"
-                fill="currentColor"
-                opacity=".32"
-              />
-              <ellipse
-                cx="30"
-                cy="26.5"
-                rx="8.6"
-                ry="5"
-                transform="rotate(-14 30 26.5)"
-                fill="currentColor"
-              />
-              <circle cx="20.5" cy="21.5" r="3.2" fill="currentColor" />
-              <path
-                d="M17.8 19.6 8.6 14.9"
-                stroke="currentColor"
-                stroke-width="2.1"
-                stroke-linecap="round"
-              />
-              <path
-                d="M26.5 30.6 22.5 38M31 31.7l-1 6.5M35.5 30.4 39 36.8"
-                stroke="currentColor"
-                stroke-width="2.1"
-                stroke-linecap="round"
-              />
-            </svg>
-            <span class="pop" aria-hidden="true">+1</span>
-          </button>
-          <p class="line">
-            按这个按钮，今年一共有<span class="nw"><span class="tally" data-tally>0</span>只蚊子叮普拉姆</span>
-          </p>
-        </div>
+      <form id="gate-form" autocomplete="off">
+        <label class="sr-only" for="pw">密码</label>
+        <input
+          class="field"
+          id="pw"
+          type="password"
+          placeholder="密码"
+          autocomplete="current-password"
+          required
+        />
+        <button class="enter" type="submit" id="enter">进入</button>
+      </form>
 
-        <div class="counter counter--berry" data-counter="plum-strawberry-towers">
-          <button class="bite bite--berry" type="button" aria-label="上厕所遇到草莓塔">
-            <svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <g transform="translate(24 24) scale(1.22) translate(-24 -24)">
-                <path
-                  d="M24 41.5c-8.6-6.7-12.9-14.6-9.8-20.9 1.9-4 6.4-5.4 9.8-3.2 3.4-2.2 7.9-.8 9.8 3.2 3.1 6.3-1.2 14.2-9.8 20.9Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M17.8 17.4c1.6-3.1 3.9-4.4 5.4-2.8 1.5-1.6 3.8-.3 5.4 2.8-2.1.9-3.7 1-5.4.3-1.7.7-3.3.6-5.4-.3Z"
-                  fill="#6f8f5f"
-                />
-                <g fill="#fff" opacity=".8">
-                  <circle cx="22" cy="24.5" r="1.05" />
-                  <circle cx="27.2" cy="26.2" r="1.05" />
-                  <circle cx="24" cy="31.4" r="1.05" />
-                  <circle cx="29.4" cy="21.6" r="0.95" />
-                  <circle cx="19" cy="29.2" r="0.95" />
-                </g>
-              </g>
-            </svg>
-            <span class="pop" aria-hidden="true">+1</span>
-          </button>
-          <p class="line">
-            按这个按钮，今年普拉姆上厕所时<span class="nw">会遇到</span><span class="nw"><span class="tally" data-tally>0</span>个草莓塔</span>
-          </p>
-        </div>
-      </div>
-    </main>
+      <p class="gate-error" id="gate-error" role="alert"></p>
 
-    <script>
-      (function () {
-        var year = new Date().getFullYear();
+      <label class="remember">
+        <input type="checkbox" id="remember" />
+        记住这台设备
+      </label>
+    </div>
 
-        function read(key) {
-          try {
-            var saved = JSON.parse(localStorage.getItem(key) || 'null');
-            return saved && saved.year === year && isFinite(saved.count)
-              ? Math.max(0, Math.floor(saved.count))
-              : 0;
-          } catch (e) {
-            return 0;
-          }
-        }
+    <main id="app" hidden></main>
 
-        function write(key, count) {
-          try {
-            localStorage.setItem(key, JSON.stringify({ year: year, count: count }));
-          } catch (e) {
-            /* 存不进去也不影响这次计数 */
-          }
-        }
-
-        function replay(node, className) {
-          node.classList.remove(className);
-          void node.offsetWidth; /* 强制重排，让动画能重复触发 */
-          node.classList.add(className);
-        }
-
-        Array.prototype.forEach.call(
-          document.querySelectorAll('[data-counter]'),
-          function (root) {
-            var key = root.getAttribute('data-counter');
-            var button = root.querySelector('button');
-            var tally = root.querySelector('[data-tally]');
-            var pop = root.querySelector('.pop');
-            if (!key || !button || !tally) return;
-
-            var count = read(key);
-            tally.textContent = String(count);
-
-            button.addEventListener('click', function () {
-              count += 1;
-              tally.textContent = String(count);
-              write(key, count);
-              if (pop) replay(pop, 'is-popping');
-              replay(tally, 'is-bumped');
-            });
-          }
-        );
-      })();
-    </script>
+    <script src="payload.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>
