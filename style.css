@@ -218,6 +218,10 @@
         --tint: #a63c48;
       }
 
+      .counter--kaoyan {
+        --tint: #3f5b8c;
+      }
+
       .bite {
         position: relative;
         display: grid;
@@ -277,6 +281,13 @@
         --fill-deep: #f2ccd1;
         --icon: #a63c48;
         --glow: rgba(166, 60, 72, 0.42);
+      }
+
+      .bite--kaoyan {
+        --fill: #e6ebf5;
+        --fill-deep: #d2dbee;
+        --icon: #3f5b8c;
+        --glow: rgba(63, 91, 140, 0.4);
       }
 
       .icon {
